@@ -1,36 +1,43 @@
 <?xml version="1.0"?>
 <wayfire>
 	<plugin name="group">
-		<_short>Window Grouping with Live Previews</_short>
-		<_long>Allows multiple windows to be grouped together so they can be moved as a single unit with live preview thumbnails. Press the configured keybinding on a window to group it with any windows it overlaps. Grouped windows will show live preview thumbnails in the top-right corner of the anchor window. Click on previews to switch between grouped windows with smooth animations. Press the toggle key again to dissolve the group.</_long>
+		<_short>Window Tabbing (Compiz-style group tab)</_short>
+		<_long>Groups a window with every window it overlaps, Compiz group-tab style: the other windows shrink into a horizontal bar of live thumbnails along the top edge of the visible window. The tab bar follows the window while it is moved, and the hidden windows travel with the group. Click a thumbnail to switch tabs with a smooth animation; press the toggle key again to dissolve the group and restore all windows.</_long>
 		<category>Window Management</category>
 		<option name="toggle" type="key">
 			<_short>Toggle Group</_short>
-			<_long>A keybinding to create a group from the active window and any overlapping windows, or to dissolve an existing group.</_long>
+			<_long>Create a tab group from the active window and any overlapping windows, or dissolve an existing group.</_long>
 			<default>&lt;super&gt; &lt;alt&gt; KEY_G</default>
 		</option>
 		<option name="click" type="button">
-			<_short>Preview Click</_short>
-			<_long>Mouse button to click on live previews to switch between grouped windows with smooth animations.</_long>
+			<_short>Tab Click</_short>
+			<_long>Mouse button used to click a tab thumbnail to switch to that window.</_long>
 			<default>BTN_LEFT</default>
 		</option>
-		<option name="preview_size" type="int">
-			<_short>Preview Size</_short>
-			<_long>Size in pixels for the live preview thumbnails.</_long>
-			<default>100</default>
-			<min>50</min>
+		<option name="tab_height" type="int">
+			<_short>Tab Height</_short>
+			<_long>Height in pixels of the tab thumbnails. Widths are derived from each window's aspect ratio.</_long>
+			<default>80</default>
+			<min>30</min>
 			<max>300</max>
 		</option>
-		<option name="preview_margin" type="int">
-			<_short>Preview Margin</_short>
-			<_long>Margin in pixels from the window edges and between stacked previews.</_long>
-			<default>10</default>
+		<option name="tab_spacing" type="int">
+			<_short>Tab Spacing</_short>
+			<_long>Horizontal gap in pixels between tab thumbnails.</_long>
+			<default>8</default>
+			<min>0</min>
+			<max>50</max>
+		</option>
+		<option name="tab_margin" type="int">
+			<_short>Tab Bar Margin</_short>
+			<_long>Gap in pixels between the tab bar and the window's top edge.</_long>
+			<default>8</default>
 			<min>0</min>
 			<max>50</max>
 		</option>
 		<option name="duration" type="animation">
 			<_short>Animation Duration</_short>
-			<_long>Duration for smooth window switching animations when clicking on previews.</_long>
+			<_long>Duration of the tabbing, untabbing and tab switching animations.</_long>
 			<default>300ms</default>
 		</option>
 	</plugin>
